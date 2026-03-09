@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add .vscode/settings.json)",
+      "Bash(git commit -m \"Initial commit: VS Code settings\")",
+      "Bash(python -m venv venv)",
+      "Bash(source venv/Scripts/activate)",
+      "Bash(pip install fastapi uvicorn[standard] sqlalchemy asyncpg alembic pydantic python-jose[cryptography] passlib[bcrypt] python-multipart redis python-dotenv)"
+    ]
+  }
+}
