@@ -6,15 +6,16 @@ class Settings(BaseSettings):
     # App
     APP_NAME: str = "Revise API"
     APP_VERSION: str = "1.0.0"
+    DEBUG: bool = False
 
     # Database
-    DATABASE_URL: str
+    DATABASE_URL: str = "sqlite+aiosqlite:///./revise.db"  # Default for development
 
     # Redis
-    REDIS_URL: str
+    REDIS_URL: str = "redis://localhost:6379"  # Default for development
 
     # Security
-    SECRET_KEY: str
+    SECRET_KEY: str = "dev-secret-key-change-in-production"  # Default for development
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
