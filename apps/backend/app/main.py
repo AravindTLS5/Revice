@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
+from app.routers import decks, cards, reviews
 
 # Create FastAPI app
 app = FastAPI(
@@ -18,6 +19,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Register routers
+app.include_router(decks.router, prefix="/api/v1")
+app.include_router(cards.router, prefix="/api/v1")
+app.include_router(reviews.router, prefix="/api/v1")
+
 
 @app.get("/")
 async def root():
@@ -33,6 +39,21 @@ async def root():
 async def health_check():
     """Health check endpoint"""
     return {"status": "ok"}
+
+
+@app.get("/api/v1")
+async def api_info():
+    """API information endpoint"""
+    return {
+        "name": settings.APP_NAME,
+        "version": settings.APP_VERSION,
+        "endpoints": {
+            "decks": "/api/v1/decks",
+            "cards": "/api/v1/cards",
+            "reviews": "/api/v1/review",
+            "docs": "/docs"
+        }
+    }
 
 
 if __name__ == "__main__":
